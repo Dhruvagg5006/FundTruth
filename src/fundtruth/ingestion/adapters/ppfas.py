@@ -51,7 +51,15 @@ def _parse_ppfas_date(rows: list[tuple], filename: str) -> str:
 def parse_ppfas_portfolio(file_path: Path) -> tuple[pd.DataFrame, dict]:
     """Parse one PPFAS monthly portfolio (.xls or .xlsx) into a DataFrame and metadata."""
     rows = _read_first_sheet(file_path)
-    scheme_title = next((str(r[0]).strip() for r in rows[:3] if r and r[0]), "")
+    scheme_title = next(
+        (
+            str(cell).strip()
+            for r in rows[:4]
+            for cell in r
+            if cell is not None and str(cell).strip()
+        ),
+        "",
+    )
     scheme_name = scheme_title.split("(")[0].strip()
     as_of_date = _parse_ppfas_date(rows, file_path.name)
 
