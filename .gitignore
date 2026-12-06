@@ -1,0 +1,18 @@
+# Python & Virtualenv
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local config
+.env
+
+# Large raw & staging data (keep data/samples/ tracked)
+data/raw/
+data/staging/
+
+# MLflow & logs
+mlruns/
+*.log
