@@ -115,3 +115,48 @@ class FactBenchmarkPriceDaily(Base):
     close_value: Mapped[float] = mapped_column(Float, nullable=False)
     daily_return: Mapped[float | None] = mapped_column(Float, nullable=True)
     source: Mapped[str] = mapped_column(String(32), nullable=False)
+
+
+
+class MartAuditA(Base):
+    __tablename__ = "mart_audit_a"
+
+    scheme_id: Mapped[int] = mapped_column(ForeignKey("dim_scheme.scheme_id"), primary_key=True)
+    as_of_date: Mapped[date] = mapped_column(Date, primary_key=True)
+    mcap_component: Mapped[float] = mapped_column(Float, nullable=False)
+    vol_component: Mapped[float] = mapped_column(Float, nullable=False)
+    liq_proxy_component: Mapped[float] = mapped_column(Float, nullable=False)
+    reconstructed_score: Mapped[float] = mapped_column(Float, nullable=False)
+    score_optimistic: Mapped[float] = mapped_column(Float, nullable=False)
+    score_conservative: Mapped[float] = mapped_column(Float, nullable=False)
+    implied_label: Mapped[str] = mapped_column(String(32), nullable=False)
+    disclosed_label: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    is_match: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    mcap_coverage_pct: Mapped[float] = mapped_column(Float, nullable=False)
+
+
+class MartAuditB(Base):
+    __tablename__ = "mart_audit_b"
+
+    scheme_id: Mapped[int] = mapped_column(ForeignKey("dim_scheme.scheme_id"), primary_key=True)
+    as_of_date: Mapped[date] = mapped_column(Date, primary_key=True)
+    disclosed_label: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    realized_vol_1y_pct: Mapped[float] = mapped_column(Float, nullable=False)
+    downside_vol_1y_pct: Mapped[float] = mapped_column(Float, nullable=False)
+    max_drawdown_1y_pct: Mapped[float] = mapped_column(Float, nullable=False)
+    var_95_1d_pct: Mapped[float] = mapped_column(Float, nullable=False)
+    obs_days: Mapped[int] = mapped_column(Integer, nullable=False)
+    label_vol_percentile: Mapped[float | None] = mapped_column(Float, nullable=True)
+
+
+class MartAuditC(Base):
+    __tablename__ = "mart_audit_c"
+
+    scheme_id: Mapped[int] = mapped_column(ForeignKey("dim_scheme.scheme_id"), primary_key=True)
+    as_of_date: Mapped[date] = mapped_column(Date, primary_key=True)
+    benchmark_name: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    benchmark_proxy: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    active_share_pct: Mapped[float | None] = mapped_column(Float, nullable=True)
+    tracking_error_1y_pct: Mapped[float | None] = mapped_column(Float, nullable=True)
+    direct_ter_pct: Mapped[float | None] = mapped_column(Float, nullable=True)
+    active_fee_ratio: Mapped[float | None] = mapped_column(Float, nullable=True)
