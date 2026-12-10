@@ -139,6 +139,7 @@ fundtruth/
 
 ## 7. Related Documentation
 
+* [Plain-English Guide: What We Built, Datasets & Results So Far](file:///c:/Users/Dell/Desktop/FUNDTRUTH/docs/PROGRESS_AND_DATA_EXPLAINED.md)
 * [System & Data Architecture](file:///c:/Users/Dell/Desktop/FUNDTRUTH/docs/architecture/ARCHITECTURE.md)
 * [Verified Data Sources & Format Quirks](file:///c:/Users/Dell/Desktop/FUNDTRUTH/docs/data_sources.md)
 * [Audits A–D Methodology & Approximations](file:///c:/Users/Dell/Desktop/FUNDTRUTH/docs/methodology.md)
