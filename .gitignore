@@ -15,4 +15,5 @@ data/staging/
 
 # MLflow & logs
 mlruns/
+mlflow.db
 *.log

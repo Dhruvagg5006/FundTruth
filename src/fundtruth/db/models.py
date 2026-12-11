@@ -160,3 +160,15 @@ class MartAuditC(Base):
     tracking_error_1y_pct: Mapped[float | None] = mapped_column(Float, nullable=True)
     direct_ter_pct: Mapped[float | None] = mapped_column(Float, nullable=True)
     active_fee_ratio: Mapped[float | None] = mapped_column(Float, nullable=True)
+
+class MartAuditD(Base):
+    __tablename__ = "mart_audit_d"
+
+    scheme_id: Mapped[int] = mapped_column(ForeignKey("dim_scheme.scheme_id"), primary_key=True)
+    as_of_date: Mapped[date] = mapped_column(Date, primary_key=True)
+    split_name: Mapped[str] = mapped_column(String(16), nullable=False)
+    actual_forward_vol_pct: Mapped[float] = mapped_column(Float, nullable=False)
+    pred_lgbm_pct: Mapped[float] = mapped_column(Float, nullable=False)
+    baseline_label_pct: Mapped[float] = mapped_column(Float, nullable=False)
+    baseline_trailing_pct: Mapped[float] = mapped_column(Float, nullable=False)
+    top_shap_driver: Mapped[str] = mapped_column(String(128), nullable=False)
